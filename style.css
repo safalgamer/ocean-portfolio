@@ -1,0 +1,663 @@
+/* ============================================
+   OCEAN PORTFOLIO - STYLESHEET
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    color: #ffffff;
+    position: relative;
+}
+
+/* ============================================
+   OCEAN BACKGROUND & DEPTH EFFECTS
+   ============================================ */
+
+.ocean-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #40E0D0 0%, #00CED1 100%);
+    z-index: -3;
+    transition: background 0.1s linear;
+}
+
+.light-rays {
+    position: fixed;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        15deg,
+        transparent,
+        transparent 50px,
+        rgba(255, 255, 255, 0.03) 50px,
+        rgba(255, 255, 255, 0.03) 100px
+    );
+    opacity: 0.6;
+    animation: lightRayPulse 4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -2;
+}
+
+@keyframes lightRayPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+.fog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 20, 40, 0) 50%, rgba(0, 20, 40, 0.4) 100%);
+    opacity: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity 0.1s linear;
+}
+
+/* ============================================
+   WATER SURFACE
+   ============================================ */
+
+.water-surface {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.wave {
+    width: 100%;
+    height: 100%;
+    animation: waveMove 10s linear infinite;
+}
+
+.wave path {
+    fill: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes waveMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-1200px); }
+}
+
+/* ============================================
+   CANYON WALLS (ROCKY TERRAIN)
+   ============================================ */
+
+.canyon-walls {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.rock-wall {
+    position: absolute;
+    top: 0;
+    width: 200px;
+    height: 100%;
+    background: linear-gradient(90deg, #1a252f 0%, #2c3e50 50%, #34495e 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.rock-wall.left {
+    left: 0;
+    clip-path: polygon(
+        0 0, 100% 0, 
+        60% 15%, 80% 30%, 50% 45%, 70% 60%, 
+        40% 75%, 60% 85%, 30% 95%, 100% 100%, 
+        0 100%
+    );
+}
+
+.rock-wall.right {
+    right: 0;
+    clip-path: polygon(
+        0 0, 100% 0, 100% 100%, 
+        70% 95%, 90% 85%, 50% 75%, 
+        75% 60%, 45% 45%, 65% 30%, 
+        40% 15%, 0 100%
+    );
+}
+
+/* Coral decorations */
+.rock-wall::before,
+.rock-wall::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, #ff6b6b 0%, #ff6b6b 30%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0.7;
+}
+
+/* ============================================
+   SEAWEED
+   ============================================ */
+
+.seaweed-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.seaweed {
+    position: absolute;
+    bottom: 0;
+    width: 20px;
+    height: 150px;
+    background: linear-gradient(to top, #2d5016, #4a7c23);
+    border-radius: 50% 50% 0 0;
+    transform-origin: bottom center;
+    animation: seaweedSway 3s ease-in-out infinite;
+}
+
+@keyframes seaweedSway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+/* ============================================
+   BUBBLES
+   ============================================ */
+
+.bubbles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -20px;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.3));
+    border-radius: 50%;
+    animation: bubbleRise linear infinite;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+@keyframes bubbleRise {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh) translateX(20px);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   SEA CREATURES
+   ============================================ */
+
+.creatures-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+    overflow: hidden;
+}
+
+.creature {
+    position: absolute;
+    fill: #000000;
+    opacity: 0.8;
+    transition: transform 0.3s ease;
+}
+
+.creature:hover {
+    transform: scale(1.1);
+}
+
+/* Fish swimming animation */
+.fish {
+    animation: fishSwim 8s ease-in-out infinite;
+}
+
+@keyframes fishSwim {
+    0%, 100% {
+        transform: translateX(-100px) translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(50vw) translateY(-30px) rotate(5deg);
+    }
+    50% {
+        transform: translateX(calc(100vw + 100px)) translateY(0) rotate(0deg);
+    }
+    75% {
+        transform: translateX(50vw) translateY(30px) rotate(-5deg);
+    }
+}
+
+/* Jellyfish pulsing */
+.jellyfish {
+    animation: jellyfishFloat 6s ease-in-out infinite;
+}
+
+@keyframes jellyfishFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1, 1);
+    }
+    50% {
+        transform: translateY(-20px) scale(1, 1.1);
+    }
+}
+
+/* Whale slow swim */
+.whale {
+    animation: whaleSwim 25s ease-in-out infinite;
+}
+
+@keyframes whaleSwim {
+    0%, 100% {
+        transform: translateX(-400px) translateY(0);
+    }
+    50% {
+        transform: translateX(calc(100vw + 400px)) translateY(-20px);
+    }
+}
+
+/* ============================================
+   SECTIONS
+   ============================================ */
+
+.section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.hero {
+    text-align: center;
+}
+
+.hero-content {
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-name {
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 30px rgba(0, 206, 209, 0.5);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.hero-role {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: #00ced1;
+    margin-bottom: 15px;
+    font-weight: 300;
+}
+
+.hero-tagline {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: rgba(255, 255, 255, 0.9);
+    font-style: italic;
+    font-weight: 300;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   CONTENT CARDS
+   ============================================ */
+
+.content-card {
+    background: rgba(0, 20, 40, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 50px;
+    max-width: 800px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 1s ease-out;
+}
+
+.content-card h2 {
+    font-size: 2.5rem;
+    color: #00ced1;
+    margin-bottom: 20px;
+}
+
+.content-card p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 15px;
+}
+
+.location {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    color: #00ced1;
+}
+
+/* ============================================
+   SKILLS SECTION
+   ============================================ */
+
+.skills h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #00ced1;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.skill-category h3 {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    color: #00ced1;
+    text-align: center;
+}
+
+.skill-bubbles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+.skill-bubble {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    padding: 15px 30px;
+    color: #ffffff;
+    font-weight: 500;
+    cursor: default;
+    transition: all 0.3s ease;
+    animation: bubbleFloat 3s ease-in-out infinite;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.skill-bubble:nth-child(1) { animation-delay: 0s; }
+.skill-bubble:nth-child(2) { animation-delay: 0.3s; }
+.skill-bubble:nth-child(3) { animation-delay: 0.6s; }
+.skill-bubble:nth-child(4) { animation-delay: 0.9s; }
+.skill-bubble:nth-child(5) { animation-delay: 1.2s; }
+.skill-bubble:nth-child(6) { animation-delay: 1.5s; }
+.skill-bubble:nth-child(7) { animation-delay: 1.8s; }
+.skill-bubble:nth-child(8) { animation-delay: 2.1s; }
+
+@keyframes bubbleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.skill-bubble:hover {
+    transform: scale(1.15) translateY(-5px);
+    background: rgba(0, 191, 255, 0.4);
+    box-shadow: 0 0 30px rgba(0, 191, 255, 0.6);
+    border-color: rgba(0, 191, 255, 0.8);
+}
+
+/* ============================================
+   PROJECTS SECTION
+   ============================================ */
+
+.projects h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #00ced1;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.project-card {
+    background: rgba(0, 20, 40, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.project-placeholder {
+    background: linear-gradient(135deg, rgba(0, 191, 255, 0.2), rgba(0, 206, 209, 0.2));
+    border: 2px dashed rgba(0, 206, 209, 0.5);
+    border-radius: 15px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: #00ced1;
+    font-size: 1.2rem;
+}
+
+.project-card h3 {
+    color: #00ced1;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.project-card p {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============================================
+   CONTACT SECTION
+   ============================================ */
+
+.contact-card {
+    text-align: center;
+}
+
+.contact-card h2 {
+    font-size: 2.5rem;
+    color: #00ced1;
+    margin-bottom: 15px;
+}
+
+.contact-card > p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.contact-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.contact-btn {
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(0, 191, 255, 0.4));
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    padding: 15px 30px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(0, 191, 255, 0.8), inset 0 0 30px rgba(255, 255, 255, 0.4);
+}
+
+.copyright {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+    margin-top: 20px;
+}
+
+/* ============================================
+   NAVIGATION DOTS
+   ============================================ */
+
+.nav-dots {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nav-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-dot.active {
+    background: #00ced1;
+    box-shadow: 0 0 10px #00ced1;
+    transform: scale(1.3);
+}
+
+.nav-dot:hover {
+    background: rgba(0, 206, 209, 0.8);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .rock-wall {
+        width: 100px;
+    }
+    
+    .content-card {
+        padding: 30px 20px;
+    }
+    
+    .contact-links {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 206, 209, 0.6);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 206, 209, 0.9);
+}
